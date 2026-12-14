@@ -71,7 +71,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--truth", type=Path, required=True)
     parser.add_argument("--profile", type=Path, required=True)
-    parser.add_argument("--short-profile", type=Path)
     parser.add_argument("--threshold", type=float, default=0.0005)
     args = parser.parse_args()
     if not 0 <= args.threshold <= 1:
@@ -82,9 +81,6 @@ def main():
             "threshold_fraction": args.threshold,
             "profile": score(truth, read_calls(args.profile, args.threshold)),
         }
-        if args.short_profile:
-            result["short_profile"] = score(truth, read_calls(args.short_profile, args.threshold))
-            result["f1_difference"] = result["profile"]["f1"] - result["short_profile"]["f1"]
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2))
