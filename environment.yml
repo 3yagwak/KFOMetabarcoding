@@ -1,0 +1,8 @@
+name: kfometabarcoding
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - emu=3.5.1
+  - nanofilt=2.8.0

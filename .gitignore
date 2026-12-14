@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+results/
+data/
+*.fastq
+*.fastq.gz
+*.pod5
+*.fast5
+*.bam
