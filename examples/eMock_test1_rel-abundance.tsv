@@ -9,5 +9,3 @@ tax_id	abundance	Taxon	Kingdom	Phylum	Class	Order	Family	Genus	Species	estimated
 4827	0.10008969328157899	g__Operophtera;s__brumata	k__Animalia	p__Arthropoda	c__Insecta	o__Lepidoptera	f__Geometridae	g__Operophtera	s__brumata	6464.593109670624
 3988	0.10017340682479718	g__Ludioschema;s__vittiger	k__Animalia	p__Arthropoda	c__Insecta	o__Coleoptera	f__Elateridae	g__Ludioschema	s__vittiger	6470.0
 5876	0.10054499287793398	g__Schistocerca;s__piceifrons	k__Animalia	p__Arthropoda	c__Insecta	o__Orthoptera	f__Acrididae	g__Schistocerca	s__piceifrons	6494.0
-unmapped	0.0									2490.0
-mapped_unclassified	0.0									10.0
