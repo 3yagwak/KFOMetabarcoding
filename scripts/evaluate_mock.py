@@ -1,4 +1,4 @@
-"""Score species calls from Emu profiles against a known mock composition."""
+"""Compare Emu calls with expected identifiers using exact tax_id matches."""
 
 import argparse
 import csv
@@ -14,7 +14,7 @@ def read_truth(path):
             raise ValueError(f"{path}: expected a tax_id column")
         taxa = [(row["tax_id"] or "").strip() for row in reader]
     if not taxa or any(not taxon.isdecimal() or int(taxon) <= 0 for taxon in taxa):
-        raise ValueError(f"{path}: expected at least one positive species tax ID")
+        raise ValueError(f"{path}: expected at least one positive reference ID")
     if len(set(taxa)) != len(taxa):
         raise ValueError(f"{path}: duplicate truth tax IDs")
     return set(taxa)
@@ -28,11 +28,12 @@ def read_calls(path, threshold):
         fields = set(reader.fieldnames or [])
         if not {"tax_id", "abundance"} <= fields:
             raise ValueError(f"{path}: expected tax_id and abundance columns")
+        species_field = next((field for field in fields if field.lower() == "species"), None)
         for row in reader:
             taxon = (row["tax_id"] or "").strip()
             if not taxon.isdecimal() or int(taxon) <= 0:
                 continue  # Emu can report unmapped and unclassified reads.
-            if "species" in fields and (row["species"] or "").strip().lower() in {
+            if species_field and (row[species_field] or "").strip().lower() in {
                 "", "na", "nan", "none", "unclassified"
             }:
                 continue
