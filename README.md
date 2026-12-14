@@ -1,5 +1,7 @@
 # KFOMetabarcoding
 
+![KFOMetabarcoding logo](assets/kfometabarcoding.png)
+
 KFOMetabarcoding profiles insect species from long Oxford Nanopore COI amplicons. The target amplicon is approximately 1,065 bp. This repository uses the prebuilt KFOMetabarcoding COI database to profile reads and evaluate species calls against known mock communities.
 
 ## Quick check with synthetic profiles
