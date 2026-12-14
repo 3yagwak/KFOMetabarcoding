@@ -1,6 +1,6 @@
 # KFOMetabarcoding
 
-KFOMetabarcoding profiles insect species from long Oxford Nanopore COI amplicons. The target amplicon is approximately 1,065 bp. This repository contains a starter workflow for building an Emu reference from curated COI records, profiling reads, and evaluating species calls against known mock communities.
+KFOMetabarcoding profiles insect species from long Oxford Nanopore COI amplicons. The target amplicon is approximately 1,065 bp. This repository uses the prebuilt KFOMetabarcoding COI database to profile reads and evaluate species calls against known mock communities.
 
 ## Quick check with synthetic profiles
 
@@ -29,21 +29,19 @@ python scripts/evaluate_mock.py --truth data/mock01-truth.tsv \
 
 Input reads should be basecalled and demultiplexed. Long mode uses NanoFilt with minimum mean read quality 15 and a length window of 600–1,600 bases, then runs Emu in ONT mapping mode. Use a fresh output directory for each run. The truth file is a tab-separated table with one positive species-level tax ID per row under the tax_id header. Use the unthresholded Emu abundance table for evaluation.
 
-## Prepare an Emu reference
+## Use the prebuilt KFOMetabarcoding COI database
 
-Start with an already curated, consistently oriented COI FASTA and a matching tab-separated accession-to-species mapping with headers accession and tax_id. Include sequence versions where available. The filter removes sequences shorter than 1,000 bp and exact duplicates within the same species. Identical sequences shared between different species are retained so that taxonomic ambiguity is visible. Provide a matching species-level taxonomy TSV for the Emu build step.
+Provide the project database directory as the second argument to the profiling script. The directory must contain the Emu-ready files shown below. The path is configurable and can point to a database stored outside this repository.
 
-~~~bash
-python scripts/filter_reference.py data/curated-coi.fasta data/accession-map.tsv data/filtered-coi
-emu build-database data/emu-coi --sequences data/filtered-coi/reference.fasta \
-  --seq2tax data/filtered-coi/seq2taxid.tsv --taxonomy-list data/taxonomy.tsv
+~~~text
+data/emu-coi/
+  species_taxid.fasta
+  taxonomy.tsv
 ~~~
-
-The workflow starts after retrieval, COI extraction from mitochondrial assemblies, and taxonomic curation. To reproduce the manuscript database, use the archived accession list and database snapshot once they are available.
 
 ## Compare long and short COI windows
 
-For a paired length comparison, align reads and reference sequences to the same coordinate system and define the short region contained within the long amplicon. Keep shared read IDs and matched reference accessions. Apply the long-read quality filter before trimming so that the 600-base filter does not discard deliberately shortened reads. Create an Emu database for each window and run both sets of preprocessed reads with the pretrimmed mode.
+For a paired length comparison, align reads and reference sequences to the same coordinate system and define the short region contained within the long amplicon. Keep shared read IDs and matched reference accessions. Apply the long-read quality filter before trimming so that the 600-base filter does not discard deliberately shortened reads. Provide a matching prebuilt Emu database for each window and run both sets of preprocessed reads with the pretrimmed mode.
 
 ~~~bash
 bash scripts/profile.sh data/mock01-long-matched.fastq.gz data/emu-long results/long 8 pretrimmed
@@ -57,7 +55,7 @@ The comparison scores profiles for each mock replicate. Window extraction is an 
 
 ## Study inputs
 
-The manuscript, raw study reads, curated reference snapshot, and mock composition metadata are not included in this starter. Study repository accessions and software release identifiers will be documented with the analysis release.
+The manuscript, raw study reads, and mock composition metadata are not included. Use the project-provided COI database and record its version with each analysis.
 
 ## Dependencies
 
