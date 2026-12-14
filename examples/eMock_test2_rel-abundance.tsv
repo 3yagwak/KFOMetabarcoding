@@ -17,5 +17,3 @@ tax_id	abundance	Taxon	Kingdom	Phylum	Class	Order	Family	Genus	Species	estimated
 6361	0.08832179257760835	g__Tipula;s__abdominalis	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Tipulidae	g__Tipula	s__abdominalis	5676.0
 736	0.09148063848424166	g__Anopheles;s__hinesorum	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Culicidae	g__Anopheles	s__hinesorum	5879.003232189791
 6362	0.044923364195129545	g__Tipula;s__aestiva	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Tipulidae	g__Tipula	s__aestiva	2887.0
-unmapped	0.0									2411.0
-mapped_unclassified	0.0									13.0
