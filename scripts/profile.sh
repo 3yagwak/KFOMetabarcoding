@@ -29,4 +29,4 @@ reads="$output/filtered.fastq"
 [[ -s "$reads" ]] || { echo "No reads passed NanoFilt." >&2; exit 1; }
 
 emu abundance "$reads" --db "$database" --type map-ont --threads "$threads" \
-  --output-dir "$output" --output-basename kfom
+  --keep-files --keep-counts --min-abundance 0.0001 --output-dir "$output" --output-basename kfom

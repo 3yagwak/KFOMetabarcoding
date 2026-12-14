@@ -15,6 +15,27 @@ The manuscript describes a reference collection of 6,678 COI sequences represent
 | eMock 1 | [FASTQ.gz](examples/eMock_test1.fastq.gz) · 67,088 reads | [10 IDs](examples/eMock_test1_truth.tsv) | [TSV](examples/eMock_test1_rel-abundance.tsv) |
 | eMock 2 | [FASTQ.gz](examples/eMock_test2.fastq.gz) · 66,689 reads | [10 IDs](examples/eMock_test2_truth.tsv) | [TSV](examples/eMock_test2_rel-abundance.tsv) |
 
+### Recover source IDs from simulated reads
+
+The [source extraction script](scripts/emock_sources.py) parses only the header of each four-line FASTQ record. Run from the repository root with Python 3.10 or later.
+
+~~~bash
+mkdir -p results
+for sample in eMock_test1 eMock_test2; do
+  python scripts/emock_sources.py "examples/$sample.fastq.gz" > "results/${sample}_truth.tsv"
+  diff -u "examples/${sample}_truth.tsv" "results/${sample}_truth.tsv"
+done
+~~~
+
+Use `--counts` to report the number of reads carrying each ID. A read contributes once to each distinct ID in its header. Headers without a recognised source ID are excluded from the table. The script reports both cases on standard error.
+
+| Dataset | Headers without a source ID | Headers with multiple distinct IDs |
+| --- | ---: | ---: |
+| eMock 1 | 71 | 15 |
+| eMock 2 | 67 | 20 |
+
+These tables capture sources observed in the simulated reads. A reference that generated no reads would require the original simulation manifest to identify.
+
 ### Evaluate the supplied profiles
 
 Run these commands from the repository root with Python 3.10 or later. This step uses the Python standard library and the supplied tables.
@@ -72,6 +93,34 @@ Use a new sample output directory for each run. The script accepts compressed or
 | Taxonomic profiling | [Emu](https://github.com/treangenlab/emu) 3.5.1 · `--type map-ont` | `kfom_rel-abundance.tsv` |
 
 NanoFilt retains reads with a mean quality score of at least 15 and lengths of 600–1,600 bases. Emu estimates relative abundance from the filtered reads. The 0.05% reporting threshold is applied separately during evaluation. Relative abundance estimates describe the recovered amplicon composition. Differences in amplification efficiency limit inference about ingredient mass fractions.
+
+Emu retains the SAM alignment file and includes estimated counts in the output. Its additional abundance table uses a cutoff of 0.0001 (0.01%). Use the full profile for the separate 0.05% evaluation.
+
+## COI sequence validation
+
+### Orient mapped reads for comparison with Sanger sequences
+
+Use the exact reference name from the third column of the Emu SAM file. The following example lists the available names and prompts for the focal reference.
+
+~~~bash
+sam=results/eMock_test1/kfom_emu_alignments.sam
+awk '!/^@/ && $3 != "*" {print $3}' "$sam" | sort -u
+read -r -p "Reference name: " reference
+python scripts/orient_reads.py "$sam" --reference "$reference" > results/oriented.fasta
+~~~
+
+The [orientation script](scripts/orient_reads.py) exports primary mapped reads for one reference. SAM stores reverse-strand sequences in alignment orientation. The script preserves that orientation and excludes unmapped, secondary and supplementary records. The output contains individual sequences. Mapping to a reference alone does not establish a species assignment.
+
+### Align COI sequences and infer a nucleotide tree
+
+Prepare a FASTA file with unique, whitespace-free identifiers for the focal Sanger sequences and homologous COI references in the same orientation. Supply this file separately for the commercial product analysis.
+
+~~~bash
+mkdir -p results
+bash scripts/coi_tree.sh data/product_COI.fasta results/product_tree 8
+~~~
+
+The [tree script](scripts/coi_tree.sh) aligns sequences with MAFFT and runs FastTree with `-nt` to infer an approximate maximum-likelihood tree. The new output directory contains `aligned.fasta`, `tree.nwk` and logs for both programs. Record the installed MAFFT and FastTree versions with the analysis.
 
 ## Scope and reproducibility
 
