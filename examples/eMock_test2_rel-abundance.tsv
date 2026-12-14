@@ -1,0 +1,21 @@
+tax_id	abundance	Taxon	Kingdom	Phylum	Class	Order	Family	Genus	Species	estimated counts
+5166	0.13529915194896133	g__Pentatoma;s__metallifera	k__Animalia	p__Arthropoda	c__Insecta	o__Hemiptera	f__Pentatomidae	g__Pentatoma	s__metallifera	8695.0
+1208	0.09191628413599938	g__Aromia;s__bungii	k__Animalia	p__Arthropoda	c__Insecta	o__Coleoptera	f__Cerambycidae	g__Aromia	s__bungii	5907.0
+401	0.13495681915413665	g__Amraica;s__recursaria	k__Animalia	p__Arthropoda	c__Insecta	o__Lepidoptera	f__Geometridae	g__Amraica	s__recursaria	8672.999982940592
+1371	0.0012322978387258384	g__Bactrocera;s__dorsalis	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Tephritidae	g__Bactrocera	s__dorsalis	79.193620605716
+1405	0.000715505582045495	g__Bactrocera;s__dorsalis	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Tephritidae	g__Bactrocera	s__dorsalis	45.98196623015374
+1403	0.0005591752312360721	g__Bactrocera;s__dorsalis	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Tephritidae	g__Bactrocera	s__dorsalis	35.93539623538618
+1394	0.002049640795246061	g__Bactrocera;s__dorsalis	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Tephritidae	g__Bactrocera	s__dorsalis	131.7201657064881
+1363	0.0015520287634116835	g__Bactrocera;s__dorsalis	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Tephritidae	g__Bactrocera	s__dorsalis	99.74112848065184
+1383	0.0018169689207855582	g__Bactrocera;s__dorsalis	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Tephritidae	g__Bactrocera	s__dorsalis	116.76750769428389
+1375	0.12529375200424728	g__Bactrocera;s__dorsalis	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Tephritidae	g__Bactrocera	s__dorsalis	8052.002972552951
+1379	0.0014515615315793475	g__Bactrocera;s__dorsalis	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Tephritidae	g__Bactrocera	s__dorsalis	93.28460182694677
+1341	0.00023920704375313833	g__Bactrocera;s__dorsalis	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Tephritidae	g__Bactrocera	s__dorsalis	15.372640666795435
+1068	0.186306698825177	g__Apis;s__florea	k__Animalia	p__Arthropoda	c__Insecta	o__Hymenoptera	f__Apidae	g__Apis	s__florea	11973.0
+3192	0.04626157343903226	g__Graphium;s__chironides	k__Animalia	p__Arthropoda	c__Insecta	o__Lepidoptera	f__Papilionidae	g__Graphium	s__chironides	2973.0000170594085
+4719	0.04562353952867363	g__Nymphalis;s__c	k__Animalia	p__Arthropoda	c__Insecta	o__Lepidoptera	f__Nymphalidae	g__Nymphalis	s__c	2931.9967678102107
+6361	0.08832179257760835	g__Tipula;s__abdominalis	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Tipulidae	g__Tipula	s__abdominalis	5676.0
+736	0.09148063848424166	g__Anopheles;s__hinesorum	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Culicidae	g__Anopheles	s__hinesorum	5879.003232189791
+6362	0.044923364195129545	g__Tipula;s__aestiva	k__Animalia	p__Arthropoda	c__Insecta	o__Diptera	f__Tipulidae	g__Tipula	s__aestiva	2887.0
+unmapped	0.0									2411.0
+mapped_unclassified	0.0									13.0

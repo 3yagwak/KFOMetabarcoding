@@ -4,16 +4,23 @@
 
 KFOMetabarcoding profiles insect species from long Oxford Nanopore COI amplicons. The target amplicon is approximately 1,065 bp. This repository uses the prebuilt KFOMetabarcoding COI database to profile reads and evaluate species calls against known mock communities.
 
-## Quick check with synthetic profiles
+## Example Emu results
 
-Run from the repository root with Python 3.10 or later.
+The `examples/` directory contains the Emu relative-abundance tables from the two eMock datasets.
+
+| Sample | Emu output |
+| --- | --- |
+| eMock test 1 | [eMock_test1_rel-abundance.tsv](examples/eMock_test1_rel-abundance.tsv) |
+| eMock test 2 | [eMock_test2_rel-abundance.tsv](examples/eMock_test2_rel-abundance.tsv) |
+
+To score an example, provide a separate truth TSV with one expected species-level tax ID per row under the `tax_id` header. Run from the repository root with Python 3.10 or later.
 
 ~~~bash
-python scripts/evaluate_mock.py --truth examples/truth.tsv \
-  --profile examples/mock-profile.tsv
+python scripts/evaluate_mock.py --truth data/eMock_test1_truth.tsv \
+  --profile examples/eMock_test1_rel-abundance.tsv
 ~~~
 
-The tables are synthetic fixtures. The expected F1 score is 1.0. At the default threshold, a species call needs an estimated relative abundance of at least 0.05% (fraction 0.0005). A sample with zero calls has undefined precision, reported as JSON null.
+The evaluator counts a call at an estimated relative abundance of at least 0.05% by default. Precision is reported as JSON null if there are zero calls. The evaluator matches tax IDs exactly. The eMock test 2 profile contains multiple IDs labelled *Bactrocera dorsalis*. Check the reference taxonomy and reconcile IDs before interpreting the score at species level.
 
 ## Profile experimental reads
 
@@ -43,7 +50,7 @@ data/emu-coi/
 
 ## Study inputs
 
-The manuscript, raw study reads, and mock composition metadata are not included. Use the project-provided COI database and record its version with each analysis.
+The manuscript, input FASTQ files, and mock truth tables are not included. Use the project-provided COI database and record its version with each analysis.
 
 ## Dependencies
 
