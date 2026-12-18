@@ -7,22 +7,22 @@ if (( $# > 1 )); then
   exit 2
 fi
 
-database="${1:-$root/database}"
-if (( $# == 0 )) && [[ ! -d "$database" && -d "$root/data/emu-coi" ]]; then
-  database="$root/data/emu-coi"
+archive="$root/database/KFOMetabarcoding_CO1_DB.tar.gz"
+database="${1:-$root/data/emu-coi}"
+if (( $# == 0 )) && [[ ! -e "$database" && ! -L "$database" ]]; then
+  mkdir -p "$root/data"
+  staging=$(mktemp -d "$root/data/emu-coi.XXXXXXXX")
+  trap 'rm -rf -- "$staging"' EXIT
+  tar -xzf "$archive" -C "$staging" species_taxid.fasta taxonomy.tsv
+  [[ -s "$staging/species_taxid.fasta" && -s "$staging/taxonomy.tsv" ]]
+  mv -Tn "$staging" "$database"
 fi
-if [[ -d "$database" ]]; then
-  database=$(cd "$database" && pwd -P)
-fi
-if [[ -s "$database/species_taxid.fasta" && -s "$database/taxonomy.tsv" ]]; then
-  echo "Using COI database at $database"
-elif (( $# )) || [[ -e "$database" ]]; then
-  echo "Expected nonempty species_taxid.fasta and taxonomy.tsv in $database" >&2
+if [[ ! -s "$database/species_taxid.fasta" || ! -s "$database/taxonomy.tsv" ]]; then
+  echo "Expected species_taxid.fasta and taxonomy.tsv in $database" >&2
   exit 1
-else
-  echo "COI database missing. Only the example evaluation is available until you supply the database." >&2
-  database=""
 fi
+database=$(cd "$database" && pwd -P)
+echo "Using COI database at $database"
 
 cd "$root"
 command -v conda >/dev/null || { echo "Conda is required." >&2; exit 1; }
@@ -34,7 +34,7 @@ for sample in eMock_test1 eMock_test2; do
   echo "$sample profile evaluation completed"
 done
 
-if [[ -n "$database" ]]; then
+if (( $# )); then
   mkdir -p data
   if [[ -e data/emu-coi || -L data/emu-coi ]]; then
     if [[ ! data/emu-coi -ef "$database" ]]; then

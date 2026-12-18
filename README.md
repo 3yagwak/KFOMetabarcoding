@@ -21,7 +21,7 @@ conda activate kfometabarcoding
 
 For an existing clone, run `git pull --ff-only` from the repository root before setup. The [setup script](setup.sh) creates or updates the Conda environment and runs both example profile evaluations. Run the analysis commands from the repository root.
 
-**COI database.** The current checkout requires a separate copy of the prebuilt study database for read profiling. If you already have it, run `bash setup.sh /path/to/emu-coi` in place of `bash setup.sh`. The script checks for both database files and links the directory locally at `data/emu-coi`. It also detects a bundled `database/` directory or a previously linked database. With no database installed, you can still evaluate the supplied tables.
+**COI database.** The [prebuilt COI archive](database/KFOMetabarcoding_CO1_DB.tar.gz) contains 6,678 reference sequences and their taxonomy records. On first use, `bash setup.sh` extracts both files into `data/emu-coi/`. Subsequent runs reuse the existing directory. To use an external database, supply `bash setup.sh /path/to/emu-coi` on first setup.
 
 ## Example datasets
 
@@ -121,7 +121,7 @@ The [tree script](scripts/coi_tree.sh) aligns sequences with MAFFT and runs Fast
 
 ## Scope and reproducibility
 
-The example evaluation can be reproduced directly from the files in this repository. Regenerating profiles from FASTQ requires the study COI database, which is currently absent from this repository. The original simulation analysis used fastp for adapter trimming. The NanoFilt command above demonstrates the experimental read-processing workflow on an example input. Its output may differ from the archived simulation profile.
+The example evaluation can be reproduced directly from the files in this repository. The study COI database is included in the checkout. Each reference sequence has a distinct identifier, and several identifiers may share a species label. The original simulation analysis used fastp for adapter trimming. The NanoFilt command above demonstrates the experimental read-processing workflow on an example input. Its output may differ from the archived simulation profile.
 
 The experimental DNA mock and commercial product datasets are outside this example collection. Record the database version, software versions, filtering settings and sample identifiers with each analysis.
 
