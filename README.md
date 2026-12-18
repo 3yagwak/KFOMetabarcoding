@@ -104,14 +104,20 @@ mkdir -p results
 bash scripts/profile.sh examples/eMock_test1.fastq.gz data/emu-coi results/eMock_test1 8
 ~~~
 
+Optionally set the minimum mean read quality (`-q`), minimum length (`-l`) and maximum length (`--maxlength`) after the thread count. Omitted options retain the defaults below. For example, to change only the quality threshold to Q15, run
+
+~~~bash
+bash scripts/profile.sh examples/eMock_test1.fastq.gz data/emu-coi results/eMock_test1_Q15 32 -q 15
+~~~
+
 Use a new sample output directory for each run. The script accepts compressed or uncompressed FASTQ files. We count four-line FASTQ records before and after NanoFilt. The terminal and `analysis.log` show each stage, including the filtering settings and Emu output. `filtering_summary.tsv` records the input, retained and removed read counts, retention percentage and filter settings. The mapping rate uses retained reads as the denominator.
 
-| Step | Software and parameters | Output |
+| Step | Software and default parameters | Output |
 | --- | --- | --- |
 | Read quality and length filtering | [NanoFilt](https://github.com/wdecoster/nanofilt) 2.8.0 · `-q 20 -l 600 --maxlength 1600` | `filtered.fastq` |
 | Taxonomic profiling | [Emu](https://github.com/treangenlab/emu) 3.5.1 · `--type map-ont` | `kfom_rel-abundance.tsv` |
 
-In this workflow, we use NanoFilt to retain reads with a mean quality score of at least 20 and a length of 600–1,600 bases. We then use Emu to estimate relative abundance. We interpret these estimates as the composition of the recovered amplicons because amplification efficiency can vary among species.
+By default, we use NanoFilt to retain reads with a mean quality score of at least 20 and a length of 600–1,600 bases. We then use Emu to estimate relative abundance. We interpret these estimates as the composition of the recovered amplicons because amplification efficiency can vary among species.
 
 We retain the SAM alignments, estimated counts and full abundance profile. Emu also generates a table filtered at 0.01%. Use the full profile when applying the 0.05% evaluation threshold.
 
