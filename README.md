@@ -4,13 +4,13 @@
 
 **Long-read COI metabarcoding for insect identification in processed foods**
 
-KFOMetabarcoding uses Oxford Nanopore reads from an approximately 1,065 bp region of the mitochondrial cytochrome c oxidase subunit I (COI) gene to identify insects in mixed samples. The study combines a curated reference database, long-amplicon sequencing and taxonomic profiling with Emu.
+Our research team developed KFOMetabarcoding to identify insect species in processed foods and mixed samples. We use Oxford Nanopore sequencing to read an approximately 1,065 bp fragment of the mitochondrial cytochrome c oxidase subunit I (COI) gene. We then use Emu to compare the reads with our curated COI reference database.
 
-The manuscript describes a reference collection of 6,678 COI sequences representing 4,441 species, six genomic DNA mock communities prepared from a panel of 11 insect species, and 16 commercial products. These numbers describe distinct stages of the study. The examples below are **two Badread simulations**. They illustrate how to inspect and score the computational results.
+We compiled 6,678 COI sequences representing 4,441 species. To evaluate species detection in mixtures of known composition, we prepared six mock communities using genomic DNA from a panel of 11 insect species. We also analysed 16 commercial products to compare the insects we detected with those listed on the labels.
 
 ## Quick start
 
-Clone the repository to download all Python and shell scripts, both eMock FASTQ files and the example tables. Run the following commands in a Bash shell with Conda initialized.
+We provide the analysis scripts, COI database and two simulated datasets in this repository. To download them and set up the software, run the following commands in a Bash shell with Conda initialised.
 
 ~~~bash
 git clone https://github.com/3yagwak/KFOMetabarcoding.git
@@ -21,9 +21,11 @@ conda activate kfometabarcoding
 
 For an existing clone, run `git pull --ff-only` from the repository root before setup. The [setup script](setup.sh) creates or updates the Conda environment and runs both example profile evaluations. Run the analysis commands from the repository root.
 
-**COI database.** The [prebuilt COI archive](database/KFOMetabarcoding_CO1_DB.tar.gz) contains 6,678 reference sequences and their taxonomy records. On first use, `bash setup.sh` extracts both files into `data/emu-coi/`. Subsequent runs reuse the existing directory. To use an external database, supply `bash setup.sh /path/to/emu-coi` on first setup.
+**Our COI database** is available as a [compressed archive](database/KFOMetabarcoding_CO1_DB.tar.gz). On first use, `bash setup.sh` extracts the reference sequences and taxonomy table into `data/emu-coi/`. Subsequent runs reuse that directory. To use your own database, run `bash setup.sh /path/to/emu-coi` during initial setup.
 
 ## Example datasets
+
+We generated two example datasets with Badread. For each simulation, we provide the reads, the reference IDs recovered from their headers and the corresponding Emu profile.
 
 | Simulation | Input reads | Expected reference IDs | Emu profile |
 | --- | --- | --- | --- |
@@ -32,7 +34,7 @@ For an existing clone, run `git pull --ff-only` from the repository root before 
 
 ### Recover source IDs from simulated reads
 
-The [source extraction script](scripts/emock_sources.py) parses only the header of each four-line FASTQ record. Run from the repository root with Python 3.10 or later.
+We recovered the source IDs directly from the Badread FASTQ headers, independently of the Emu results. To regenerate the ID lists and compare them with the supplied tables, run our [source extraction script](scripts/emock_sources.py) with Python 3.10 or later.
 
 ~~~bash
 mkdir -p results
@@ -42,31 +44,31 @@ for sample in eMock_test1 eMock_test2; do
 done
 ~~~
 
-Use `--counts` to report the number of reads carrying each ID. A read contributes once to each distinct ID in its header. Headers without a recognised source ID are excluded from the table. The script reports both cases on standard error.
+Use `--counts` to count reads by source ID. We count each distinct ID once per read and exclude headers with no recognised ID from the source table. The script reports the numbers of headers with missing or multiple IDs on standard error.
 
 | Dataset | Headers without a source ID | Headers with multiple distinct IDs |
 | --- | ---: | ---: |
 | eMock 1 | 71 | 15 |
 | eMock 2 | 67 | 20 |
 
-These tables capture sources observed in the simulated reads. A reference that generated no reads would require the original simulation manifest to identify.
+The lists cover references represented in the reads. Identifying references that yielded no reads requires the original simulation manifest.
 
 ### Evaluate the supplied profiles
 
-Run these commands from the repository root with Python 3.10 or later. This step uses the Python standard library and the supplied tables.
+We use the [evaluation script](scripts/evaluate_mock.py) to compare the recovered source IDs with the IDs reported by Emu. You can run this step with Python 3.10 or later using the supplied tables.
 
 ~~~bash
 python scripts/evaluate_mock.py --truth examples/eMock_test1_truth.tsv --profile examples/eMock_test1_rel-abundance.tsv
 python scripts/evaluate_mock.py --truth examples/eMock_test2_truth.tsv --profile examples/eMock_test2_rel-abundance.tsv
 ~~~
 
-The [evaluation script](scripts/evaluate_mock.py) compares Badread reference IDs with Emu calls at ≥0.05% relative abundance (`--threshold 0.0005`). Multiple IDs can represent the same species.
+We count IDs with an estimated relative abundance of at least 0.05% (`--threshold 0.0005`). Several reference IDs can share a species name, so these scores measure reference ID recovery.
 
 ## Profile experimental COI amplicons
 
 ### Software and reference database
 
-The [environment file](environment.yml) lists the software installed during setup. The [profiling script](scripts/profile.sh) requires a prebuilt, Emu-compatible KFOMetabarcoding COI database. Set the second argument to the directory containing both files.
+We list the software dependencies in [environment.yml](environment.yml). Pass the directory containing both files below as the second argument to our [profiling script](scripts/profile.sh).
 
 | File | Contents |
 | --- | --- |
@@ -75,7 +77,7 @@ The [environment file](environment.yml) lists the software installed during setu
 
 ### Read filtering and taxonomic assignment
 
-Use one basecalled, demultiplexed FASTQ file per sample. The following example assumes that the database is available at `data/emu-coi`. The final argument specifies eight mapping threads.
+We process one basecalled, demultiplexed FASTQ file per sample. To try the workflow with eMock 1 and our bundled database, run the following command with eight mapping threads.
 
 ~~~bash
 mkdir -p results
@@ -89,11 +91,13 @@ Use a new sample output directory for each run. The script accepts compressed or
 | Read quality and length filtering | [NanoFilt](https://github.com/wdecoster/nanofilt) 2.8.0 · `-q 20 -l 600 --maxlength 1600` | `filtered.fastq` |
 | Taxonomic profiling | [Emu](https://github.com/treangenlab/emu) 3.5.1 · `--type map-ont` | `kfom_rel-abundance.tsv` |
 
-NanoFilt retains reads with a mean quality score of at least 20 and lengths of 600–1,600 bases. Emu estimates relative abundance from the filtered reads. The 0.05% reporting threshold is applied separately during evaluation. Relative abundance estimates describe the recovered amplicon composition. Differences in amplification efficiency limit inference about ingredient mass fractions.
+In this workflow, we use NanoFilt to retain reads with a mean quality score of at least 20 and a length of 600–1,600 bases. We then use Emu to estimate relative abundance. We interpret these estimates as the composition of the recovered amplicons because amplification efficiency can vary among species.
 
-Emu retains the SAM alignment file and includes estimated counts in the output. Its additional abundance table uses a cutoff of 0.0001 (0.01%). Use the full profile for the separate 0.05% evaluation.
+We retain the SAM alignments, estimated counts and full abundance profile. Emu also generates a table filtered at 0.01%. Use the full profile when applying the 0.05% evaluation threshold.
 
 ## COI sequence validation
+
+When the species detected in commercial products differed from those declared on the labels, we used Sanger sequencing to check the COI assignments for products 10, 13 and 14.
 
 ### Orient mapped reads for comparison with Sanger sequences
 
@@ -106,7 +110,7 @@ read -r -p "Reference name: " reference
 python scripts/orient_reads.py "$sam" --reference "$reference" > results/oriented.fasta
 ~~~
 
-The [orientation script](scripts/orient_reads.py) exports primary mapped reads for one reference. SAM stores reverse-strand sequences in alignment orientation. The script preserves that orientation and excludes unmapped, secondary and supplementary records. The output contains individual sequences. Mapping to a reference alone does not establish a species assignment.
+We use the [orientation script](scripts/orient_reads.py) to extract individual reads with primary alignments to the selected reference. The script preserves the alignment orientation recorded in SAM and excludes unmapped, secondary and supplementary records. We assess species identity separately by comparing COI sequences.
 
 ### Align COI sequences and infer a nucleotide tree
 
@@ -117,13 +121,13 @@ mkdir -p results
 bash scripts/coi_tree.sh data/product_COI.fasta results/product_tree 8
 ~~~
 
-The [tree script](scripts/coi_tree.sh) aligns sequences with MAFFT and runs FastTree with `-nt` to infer an approximate maximum-likelihood tree. The new output directory contains `aligned.fasta`, `tree.nwk` and logs for both programs. Record the installed MAFFT and FastTree versions with the analysis.
+We align homologous COI sequences with MAFFT and infer an approximate maximum-likelihood tree with FastTree (`-nt`). Our [tree script](scripts/coi_tree.sh) writes the alignment (`aligned.fasta`), tree (`tree.nwk`) and logs to the output directory. Record the MAFFT and FastTree versions used for each analysis.
 
 ## Scope and reproducibility
 
-The example evaluation can be reproduced directly from the files in this repository. The study COI database is included in the checkout. Each reference sequence has a distinct identifier, and several identifiers may share a species label. The original simulation analysis used fastp for adapter trimming. The NanoFilt command above demonstrates the experimental read-processing workflow on an example input. Its output may differ from the archived simulation profile.
+You can reproduce the reference ID evaluation directly from the supplied tables. We used fastp to trim adapters in the original simulations. The NanoFilt example above applies our experimental read filters to simulated reads, so the resulting profile may differ from the archived Emu profile.
 
-The experimental DNA mock and commercial product datasets are outside this example collection. Record the database version, software versions, filtering settings and sample identifiers with each analysis.
+We provide the simulated datasets here. Reproducing the experimental analyses requires the DNA mock and commercial product data. For each run, record the database version, software versions, filtering settings and sample identifiers.
 
 ## Software references
 
