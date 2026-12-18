@@ -97,10 +97,10 @@ Use a new sample output directory for each run. The script accepts compressed or
 
 | Step | Software and parameters | Output |
 | --- | --- | --- |
-| Read quality and length filtering | [NanoFilt](https://github.com/wdecoster/nanofilt) 2.8.0 · `-q 15 -l 600 --maxlength 1600` | `filtered.fastq` |
+| Read quality and length filtering | [NanoFilt](https://github.com/wdecoster/nanofilt) 2.8.0 · `-q 20 -l 600 --maxlength 1600` | `filtered.fastq` |
 | Taxonomic profiling | [Emu](https://github.com/treangenlab/emu) 3.5.1 · `--type map-ont` | `kfom_rel-abundance.tsv` |
 
-NanoFilt retains reads with a mean quality score of at least 15 and lengths of 600–1,600 bases. Emu estimates relative abundance from the filtered reads. The 0.05% reporting threshold is applied separately during evaluation. Relative abundance estimates describe the recovered amplicon composition. Differences in amplification efficiency limit inference about ingredient mass fractions.
+NanoFilt retains reads with a mean quality score of at least 20 and lengths of 600–1,600 bases. Emu estimates relative abundance from the filtered reads. The 0.05% reporting threshold is applied separately during evaluation. Relative abundance estimates describe the recovered amplicon composition. Differences in amplification efficiency limit inference about ingredient mass fractions.
 
 Emu retains the SAM alignment file and includes estimated counts in the output. Its additional abundance table uses a cutoff of 0.0001 (0.01%). Use the full profile for the separate 0.05% evaluation.
 
