@@ -64,6 +64,26 @@ python scripts/evaluate_mock.py --truth examples/eMock_test2_truth.tsv --profile
 
 We count IDs with an estimated relative abundance of at least 0.05% (`--threshold 0.0005`). Several reference IDs can share a species name, so these scores measure reference ID recovery.
 
+### Evaluation reports
+
+To evaluate a new run, use its full Emu profile and the matching truth table.
+
+~~~bash
+python scripts/evaluate_mock.py --truth examples/eMock_test1_truth.tsv --profile results/eMock_test1/kfom_rel-abundance.tsv
+~~~
+
+For `kfom_rel-abundance.tsv`, reports are saved beside the profile. For the two supplied profiles, reports go to `results/evaluation/eMock_test1/` and `results/evaluation/eMock_test2/`. A repeat run replaces the five reports in the same directory. Use `--output-dir PATH` to keep separate runs or `--stdout-only` to print JSON alone.
+
+| Report | Contents |
+| --- | --- |
+| `evaluation.json` | Threshold, metrics and reference ID lists |
+| `evaluation_metrics.tsv` | Threshold, TP, FP, FN, precision, recall and F1 |
+| `detected_taxa.tsv` | All IDs above or at the threshold, labelled TP or FP |
+| `false_positive.tsv` | Detected IDs absent from the truth table |
+| `false_negative.tsv` | Expected IDs missing from the calls |
+
+Taxonomy and abundance are copied from the profile when available. Abundance is a fraction. Empty sets produce header-only tables. Undefined precision appears as null in JSON and an empty cell in TSV.
+
 ## Profile experimental COI amplicons
 
 ### Software and reference database
