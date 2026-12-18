@@ -60,18 +60,7 @@ python scripts/evaluate_mock.py --truth examples/eMock_test1_truth.tsv --profile
 python scripts/evaluate_mock.py --truth examples/eMock_test2_truth.tsv --profile examples/eMock_test2_rel-abundance.tsv
 ~~~
 
-Each truth table contains the unique numeric identifiers following `_KFO_Insect_CO1_DB_` and preceding the next underscore in the corresponding Badread FASTQ headers. These identifiers were extracted independently of the Emu predictions. They refer to entries in the study database. The tables encode presence only.
-
-The [evaluation script](scripts/evaluate_mock.py) matches `tax_id` values exactly. By default, it retains calls with an estimated relative abundance of at least 0.05% (`--threshold 0.0005`). Supply the full Emu profile before applying this cutoff.
-
-| Simulation | True positives | Extra IDs | Missed IDs | Precision | Recall | F1 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| eMock 1 | 10 | 0 | 0 | 1.000 | 1.000 | 1.000 |
-| eMock 2 | 10 | 7 | 0 | 0.588 | 1.000 | 0.741 |
-
-**Interpretation.** In eMock 2, the simulated reads include reference ID 1375. Emu reports this ID and seven additional IDs above the cutoff with the same taxonomic label, *Bactrocera dorsalis*. The seven additional IDs count as false positives under exact ID matching. They represent a single shared species label. Species-level evaluation requires a validated mapping from reference IDs to species and an explicit rule for aggregating abundance before thresholding. The scores above describe reference ID recovery in these two simulations.
-
-Precision is the fraction of reported IDs present in the expected set. Recall is the fraction of expected IDs recovered. F1 is their harmonic mean. The script reports the corresponding ID lists in JSON and returns `null` for precision when no calls pass the threshold.
+The [evaluation script](scripts/evaluate_mock.py) compares Badread reference IDs with Emu calls at ≥0.05% relative abundance (`--threshold 0.0005`). Multiple IDs can represent the same species.
 
 ## Profile experimental COI amplicons
 
