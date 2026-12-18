@@ -21,9 +21,9 @@ command -v NanoFilt >/dev/null || { echo "NanoFilt is required." >&2; exit 127; 
 
 mkdir -- "$output"
 if [[ "$reads" == *.gz ]]; then
-  gzip -cd -- "$reads" | NanoFilt -q 15 -l 600 --maxlength 1600 > "$output/filtered.fastq"
+  gzip -cd -- "$reads" | NanoFilt -q 20 -l 600 --maxlength 1600 > "$output/filtered.fastq"
 else
-  NanoFilt -q 15 -l 600 --maxlength 1600 < "$reads" > "$output/filtered.fastq"
+  NanoFilt -q 20 -l 600 --maxlength 1600 < "$reads" > "$output/filtered.fastq"
 fi
 reads="$output/filtered.fastq"
 [[ -s "$reads" ]] || { echo "No reads passed NanoFilt." >&2; exit 1; }
