@@ -8,6 +8,21 @@ KFOMetabarcoding uses Oxford Nanopore reads from an approximately 1,065 bp regio
 
 The manuscript describes a reference collection of 6,678 COI sequences representing 4,441 species, six genomic DNA mock communities prepared from a panel of 11 insect species, and 16 commercial products. These numbers describe distinct stages of the study. The examples below are **two Badread simulations**. They illustrate how to inspect and score the computational results.
 
+## Quick start
+
+Clone the repository to download all Python and shell scripts, both eMock FASTQ files and the example tables. Run the following commands in a Bash shell with Conda initialized.
+
+~~~bash
+git clone https://github.com/3yagwak/KFOMetabarcoding.git
+cd KFOMetabarcoding
+bash setup.sh
+conda activate kfometabarcoding
+~~~
+
+For an existing clone, run `git pull --ff-only` from the repository root before setup. The [setup script](setup.sh) creates or updates the Conda environment and runs both example profile evaluations. Run the analysis commands from the repository root.
+
+**COI database.** The current checkout requires a separate copy of the prebuilt study database for read profiling. If you already have it, run `bash setup.sh /path/to/emu-coi` in place of `bash setup.sh`. The script checks for both database files and links the directory locally at `data/emu-coi`. It also detects a bundled `database/` directory or a previously linked database. With no database installed, you can still evaluate the supplied tables.
+
 ## Example datasets
 
 | Simulation | Input reads | Expected reference IDs | Emu profile |
@@ -62,14 +77,7 @@ Precision is the fraction of reported IDs present in the expected set. Recall is
 
 ### Software and reference database
 
-Install the versions specified in [environment.yml](environment.yml) using Conda.
-
-~~~bash
-conda env create -f environment.yml
-conda activate kfometabarcoding
-~~~
-
-The [profiling script](scripts/profile.sh) requires a prebuilt, Emu-compatible KFOMetabarcoding COI database. Set the second argument to the directory containing both files.
+The [environment file](environment.yml) lists the software installed during setup. The [profiling script](scripts/profile.sh) requires a prebuilt, Emu-compatible KFOMetabarcoding COI database. Set the second argument to the directory containing both files.
 
 | File | Contents |
 | --- | --- |
