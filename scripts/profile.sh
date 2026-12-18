@@ -1,21 +1,38 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if (( $# < 3 || $# > 4 )); then
-  echo "Usage: bash scripts/profile.sh READS.fastq[.gz] EMU_DB NEW_OUTPUT_DIR [THREADS]" >&2
-  exit 2
-fi
-
+usage() {
+  echo "Usage: bash scripts/profile.sh READS.fastq[.gz] EMU_DB NEW_OUTPUT_DIR [THREADS] [-q QUALITY] [-l MIN_BP] [--maxlength MAX_BP]"
+  echo "Defaults: 4 threads, -q 20 -l 600 --maxlength 1600"
+}
+die() { echo "$1" >&2; usage >&2; exit 2; }
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then usage; exit 0; fi
+(( $# >= 3 )) || die "Missing required arguments."
 reads=$1
 database=$2
 output=$3
-threads=${4:-4}
-
-[[ -s "$reads" && -s "$database/species_taxid.fasta" && -s "$database/taxonomy.tsv" ]] || {
-  echo "Expected a nonempty FASTQ and an Emu database containing species_taxid.fasta and taxonomy.tsv." >&2
-  exit 2
-}
-[[ "$threads" =~ ^[1-9][0-9]*$ ]] || { echo "Expected a positive thread count." >&2; exit 2; }
+shift 3
+threads=4
+quality=20
+minimum=600
+maximum=1600
+if (( $# )) && [[ $1 != -* ]]; then threads=$1; shift; fi
+while (( $# )); do
+  (( $# >= 2 )) || die "Missing value for $1"
+  case "$1" in
+    -q|--quality) quality=$2 ;;
+    -l|--length) minimum=$2 ;;
+    --maxlength) maximum=$2 ;;
+    *) die "Unknown option: $1" ;;
+  esac
+  shift 2
+done
+[[ $threads =~ ^[1-9][0-9]*$ ]] || die "Expected a positive thread count."
+[[ $quality =~ ^[0-9]+([.][0-9]+)?$ ]] || die "Quality must be a nonnegative number."
+[[ $minimum =~ ^[1-9][0-9]*$ && $maximum =~ ^[1-9][0-9]*$ ]] || die "Lengths must be positive integers."
+(( minimum <= maximum )) || die "Minimum length exceeds maximum length."
+[[ -s "$reads" && -s "$database/species_taxid.fasta" && -s "$database/taxonomy.tsv" ]] ||
+  die "Expected a nonempty FASTQ and an Emu database containing species_taxid.fasta and taxonomy.tsv."
 command -v emu >/dev/null || { echo "Emu is required." >&2; exit 127; }
 command -v NanoFilt >/dev/null || { echo "NanoFilt is required." >&2; exit 127; }
 
@@ -43,15 +60,15 @@ profile() {
   echo "Input reads: $total"
   (( total > 0 )) || { echo "Empty FASTQ input." >&2; exit 1; }
 
-  echo "[2/3] Running NanoFilt -q 20 -l 600 --maxlength 1600"
+  echo "[2/3] Running NanoFilt -q $quality -l $minimum --maxlength $maximum"
   filtered="$output/filtered.fastq"
-  stream_reads | NanoFilt -q 20 -l 600 --maxlength 1600 > "$filtered"
+  stream_reads | NanoFilt -q "$quality" -l "$minimum" --maxlength "$maximum" > "$filtered"
   kept=$(count_reads < "$filtered")
   rate=$(LC_ALL=C awk -v n="$kept" -v t="$total" 'BEGIN {printf "%.2f", 100*n/t}')
   echo "NanoFilt completed. Retained: $kept | Removed: $((total-kept)) | Retention: $rate%"
   {
     printf 'input_reads\tretained_reads\tremoved_reads\tretention_percent\tmin_quality\tmin_length_bp\tmax_length_bp\n'
-    printf '%s\t%s\t%s\t%s\t20\t600\t1600\n' "$total" "$kept" "$((total-kept))" "$rate"
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$total" "$kept" "$((total-kept))" "$rate" "$quality" "$minimum" "$maximum"
   } > "$output/filtering_summary.tsv"
   (( kept > 0 )) || { echo "No reads passed NanoFilt." >&2; exit 1; }
 
