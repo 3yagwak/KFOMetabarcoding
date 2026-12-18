@@ -104,7 +104,7 @@ mkdir -p results
 bash scripts/profile.sh examples/eMock_test1.fastq.gz data/emu-coi results/eMock_test1 8
 ~~~
 
-Use a new sample output directory for each run. The script accepts compressed or uncompressed FASTQ files.
+Use a new sample output directory for each run. The script accepts compressed or uncompressed FASTQ files. We count four-line FASTQ records before and after NanoFilt. The terminal and `analysis.log` show each stage, including the filtering settings and Emu output. `filtering_summary.tsv` records the input, retained and removed read counts, retention percentage and filter settings. The mapping rate uses retained reads as the denominator.
 
 | Step | Software and parameters | Output |
 | --- | --- | --- |
