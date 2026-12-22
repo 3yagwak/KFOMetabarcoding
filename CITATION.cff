@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use KFOMetabarcoding, please cite the software and specify the version used."
+type: software
+title: "KFOMetabarcoding: A long-read COI metabarcoding pipeline for edible insect identification"
+authors:
+  - family-names: "Gwak"
+    given-names: "Yoon-Soo"
+    affiliation: "Institute of Life Sciences & Resources and Department of Food Science & Biotechnology, Kyung Hee University"
+  - family-names: "Bae"
+    given-names: "Chan-il"
+    affiliation: "Institute of Life Sciences & Resources and Department of Food Science & Biotechnology, Kyung Hee University"
+  - family-names: "Kim"
+    given-names: "Mi-Ju"
+    affiliation: "Institute of Life Sciences & Resources and Department of Food Science & Biotechnology, Kyung Hee University"
+repository-code: "https://github.com/3yagwak/KFOMetabarcoding"
+abstract: "KFOMetabarcoding filters long-read COI amplicon sequences with NanoFilt and estimates taxonomic relative abundances with Emu. The repository includes a curated COI reference database, simulated FASTQ datasets and scripts for evaluating reference ID detection."
+keywords: ["DNA metabarcoding","Edible insects","Nanopore sequencing","COI","Taxonomic identification"]
